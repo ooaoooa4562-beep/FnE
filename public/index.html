@@ -600,7 +600,7 @@ function scrollToTopAndReset() {
 // Динамическая загрузка преподавателей и сертификатов с сервера (бэкенда)
 async function loadDynamicData() {
     try {
-        const resT = await fetch('/api/teachers');
+        const resT = await fetch('https://fne-wrcw.onrender.com/api/teachers');
         const teachers = await resT.json();
         const tContainer = document.getElementById('teachersContainer');
         if (tContainer && teachers.length > 0) {
@@ -617,7 +617,7 @@ async function loadDynamicData() {
             });
         }
 
-        const resC = await fetch('/api/certificates');
+        const resC = await fetch('https://fne-wrcw.onrender.com/api/certificates');
         const certs = await resC.json();
         const cContainer = document.getElementById('certsContainer');
         if (cContainer && certs.length > 0) {
@@ -664,7 +664,7 @@ document.getElementById('registerForm').addEventListener('submit', async functio
     const msgDiv = document.getElementById('formMsg');
     
     try {
-        const response = await fetch('/api/submit', {
+        const response = await fetch('https://fne-wrcw.onrender.com/api/submit', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(formData)
