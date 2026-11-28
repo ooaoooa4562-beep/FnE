@@ -9,6 +9,16 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
+app.use((req, res, next) => {
+    if (req.headers.origin === 'https://ooaoooa4562-beep.github.io') {
+        res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
+        res.setHeader('Vary', 'Origin');
+        res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+        if (req.method === 'OPTIONS') return res.sendStatus(204);
+    }
+    next();
+});
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
